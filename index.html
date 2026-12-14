@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <style>
+        body {
+            background-color: #D6CEC3;
+            transition: all 3s;
+            min-height: 100%;
+            margin: 0;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        body.result-latest {
+            background-color: #4CD964;
+        }
+
+        body.result-latest .content #result {
+            animation: yes 0.82s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        body.result-sameversion {
+            background-color: #FFCC00;
+        }
+
+        body.result-sameversion .content #result {
+            animation: yes 1.82s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        body.result-outdated {
+            background-color: #FF3B30;
+        }
+
+        body.result-outdated .content #result {
+            animation: no 1.82s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* General content layout */
+
+        .content,
+        .content2 {
+            width: 300px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            text-align: center;
+        }
+
+        .content2 {
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Headings */
+
+        .content h2,
+        .content h3,
+        .content2 h2,
+        .content2 h3 {
+            font-family: Consolas, monospace;
+            font-weight: bold;
+            font-size: 12px;
+            background-color: #FFF;
+            display: inline-block;
+            padding: 5px 10px;
+            line-height: 1.5;
+        }
+
+        .content h2,
+        .content2 h2 {
+            background-color: rgba(255,255,255,0.4);
+        }
+
+        .content span,
+        .content2 span {
+            font-weight: normal;
+        }
+
+        /* Download links */
+
+        .content2 .download-link {
+            display: inline-block;
+            margin: 7px 0;
+            font-family: Consolas, monospace;
+        }
+
+        .content2 .instructions-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-family: Consolas, monospace;
+        }
+
+        /* Animations */
+
+        @keyframes no {
+            10%, 90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+
+            20%, 80% {
+                transform: translate3d(2px, 0, 0);
+            }
+
+            30%, 50%, 70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+
+            40%, 60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+
+        @keyframes yes {
+            10%, 90% {
+                transform: translate3d(0, -1px, 0);
+            }
+
+            20%, 80% {
+                transform: translate3d(0, 2px, 0);
+            }
+
+            30%, 50%, 70% {
+                transform: translate3d(0, -4px, 0);
+            }
+
+            40%, 60% {
+                transform: translate3d(0, 4px, 0);
+            }
+        }
+
+        /* Update button */
+
+        .button {
+            padding: 8px 20px;
+            background-color: #FFF85F;
+            border-bottom: 2px solid #CDBD1E;
+            border-radius: 2px;
+            font-family: Consolas;
+            text-transform: uppercase;
+            font-size: 14px;
+            width: 200px;
+            text-decoration: none;
+            transition: all 0.5s;
+            background-position: left center;
+            display: inline-block;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            color: black;
+            box-sizing: border-box;
+        }
+
+        .button.disabled {
+            pointer-events: none;
+            border-bottom: 2px solid #666;
+            background-color: #999;
+            opacity: 0.5;
+        }
+
+        .button:hover {
+            background-color: #FFF400;
+            border-bottom: 2px solid #4D4D4C;
+            transition: none;
+        }
+
+        .button:active {
+            position: relative;
+            top: 1px;
+        }
+
+        .button:focus {
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Download section -->
+
+    <div class="content2">
+
+        <h2>
+            This Version is Fork of ZeroNet Webhosting Fileshare 0NetDWF.
+            <br>
+            If you're using ZeroNet version: Before 2024.01.31 or Lower.
+            <br>
+            Use Instructions from below Link to Upgrade
+        </h2>
+
+        <br><br>
+
+        <a class="download-link" href="bundle_Downloads/0NetDWFwin.zip">
+            0NetDWFwin
+        </a>
+
+        <br>
+
+        <a class="download-link" href="bundle_Downloads/0NetDWFmac.zip">
+            0NetDWFmac
+        </a>
+
+        <br>
+
+        <a class="download-link" href="bundle_Downloads/0NetDWFlinux.zip">
+            0NetDWFlinux
+        </a>
+
+        <br>
+
+        <a class="instructions-link" href="help.html">
+            Instructions
+        </a>
+
+    </div>
+
+
+    <!-- Version checker section -->
+
+    <div class="content">
+
+        <h2>
+            Latest version:
+            <span id="version_latest"></span>
+        </h2>
+
+        <br>
+
+        <h2>
+            Your version:
+            <span id="version_running"></span>
+        </h2>
+
+        <br>
+
+        <h3 id="result">Checking...</h3>
+
+        <br>
+
+        <a href="#Update" id="button" class="button button-large disabled">
+            Update to latest version
+        </a>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script type="text/javascript" src="js/all.js"></script>
+
+</body>
+</html>
